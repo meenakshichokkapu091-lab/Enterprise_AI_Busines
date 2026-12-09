@@ -4,261 +4,968 @@
 {% block title %}Business Insights | Enterprise AI{% endblock %}
 {% block body_class %}theme-recommendations{% endblock %}
 {% block page_heading %}Business Insights & Recommendations{% endblock %}
-{% block page_subtitle %}Understand your business data and make better decisions{% endblock %}
+{% block page_subtitle %}Turn business data into smarter decisions{% endblock %}
 
 {% block content %}
 
-<!-- PAGE INTRO -->
-<section class="recommendation-hero">
-    <div>
-        <span class="hero-label">DECISION SUPPORT</span>
-        <h2>Turn Your Data Into Better Decisions</h2>
-        <p>
-            Explore important business insights and practical actions
-            based on your uploaded dataset.
-        </p>
-    </div>
-    <div class="recommendation-hero-icon">✦</div>
-</section>
+<style>
+/* =========================================
+   RECOMMENDATIONS PAGE - COMPLETE DESIGN
+========================================= */
 
-<!-- BUSINESS SUMMARY -->
-<section class="recommendation-summary">
+.recommendations-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    color: #25334a;
+}
 
-    <div class="summary-card">
-        <div class="summary-icon sales-icon">₹</div>
-        <div>
-            <p>Total Sales</p>
-            <h3>{{ total_sales }}</h3>
-            <span>Based on uploaded data</span>
+/* HERO */
+
+.ri-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 38px 40px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #17243b, #344b78 65%, #6654a6);
+    color: white;
+    min-height: 190px;
+}
+
+.ri-hero::before,
+.ri-hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+}
+
+.ri-hero::before {
+    width: 250px;
+    height: 250px;
+    right: 70px;
+    top: -150px;
+}
+
+.ri-hero::after {
+    width: 180px;
+    height: 180px;
+    right: -45px;
+    bottom: -115px;
+}
+
+.ri-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+}
+
+.ri-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: #c8baff;
+    margin-bottom: 13px;
+}
+
+.ri-hero h2 {
+    color: white;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.ri-hero p {
+    color: #d7deed;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.ri-hero-symbol {
+    position: relative;
+    z-index: 1;
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 25px;
+    background: rgba(255,255,255,.12);
+    color: #e5dcff;
+    font-size: 43px;
+}
+
+/* SECTION HEADINGS */
+
+.ri-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.ri-section-heading h2 {
+    margin: 5px 0 6px;
+    color: #202d43;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.ri-section-heading p {
+    margin: 0;
+    color: #8290a4;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ri-section-label {
+    color: #7661c5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+/* SUMMARY CARDS */
+
+.ri-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ri-metric-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid #e9edf4;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(28, 43, 68, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.ri-metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(28, 43, 68, .08);
+}
+
+.ri-metric-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.ri-sales-bg {
+    color: #168c69;
+    background: #e5f7ef;
+}
+
+.ri-customer-bg {
+    color: #5d65cf;
+    background: #eeeeff;
+}
+
+.ri-record-bg {
+    color: #c47c26;
+    background: #fff4e4;
+}
+
+.ri-metric-card p {
+    margin: 0 0 6px;
+    color: #8190a4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ri-metric-card h3 {
+    margin: 0 0 5px;
+    color: #202d43;
+    font-size: 23px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.ri-metric-card span {
+    color: #a0aaba;
+    font-size: 11px;
+}
+
+/* RECOMMENDATIONS */
+
+.ri-recommendations-panel {
+    padding: 27px;
+    background: #fff;
+    border: 1px solid #e9edf4;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(28, 43, 68, .035);
+}
+
+.ri-insight-count {
+    padding: 8px 13px;
+    border-radius: 30px;
+    color: #6554b3;
+    background: #f0edff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ri-recommendation-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ri-recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 19px;
+    border: 1px solid #e9edf4;
+    border-radius: 14px;
+    background: #fbfcff;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.ri-recommendation-item:hover {
+    border-color: #c9bdf6;
+    transform: translateY(-2px);
+}
+
+.ri-check {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 10px;
+    background: #e8f7ef;
+    color: #16875d;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.ri-recommendation-item p {
+    margin: 3px 0 0;
+    color: #45536a;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ri-empty {
+    padding: 28px;
+    text-align: center;
+    border-radius: 14px;
+    background: #f8f9fc;
+    border: 1px dashed #d9dfeb;
+}
+
+.ri-empty h3 {
+    margin: 0 0 8px;
+    color: #34445c;
+    font-size: 16px;
+}
+
+.ri-empty p {
+    margin: 0;
+    color: #8592a5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* HOW IT HELPS */
+
+.ri-help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.ri-help-card {
+    padding: 23px;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    background: #fff;
+    transition: transform .2s ease;
+}
+
+.ri-help-card:hover {
+    transform: translateY(-3px);
+}
+
+.ri-help-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    background: #f0edff;
+    color: #7562c8;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.ri-help-card h3 {
+    margin: 0 0 8px;
+    color: #26354c;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.ri-help-card p {
+    margin: 0;
+    color: #8490a2;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* AI ADVISOR */
+
+.ri-advisor-section {
+    padding-top: 4px;
+}
+
+.ri-advisor-card {
+    overflow: hidden;
+    border: 1px solid #e5e9f1;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(29, 42, 67, .06);
+}
+
+.ri-advisor-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 21px 25px;
+    background: linear-gradient(110deg, #17243b, #344b78);
+    color: white;
+}
+
+.ri-advisor-avatar {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(255,255,255,.13);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ri-advisor-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ri-advisor-info h3 {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.ri-advisor-info p {
+    margin: 0;
+    color: #cbd5e6;
+    font-size: 11px;
+}
+
+.ri-advisor-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    color: #e1f8eb;
+    font-size: 11px;
+}
+
+.ri-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d69a;
+}
+
+/* CHAT */
+
+.ri-chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 340px;
+    overflow-y: auto;
+    padding: 25px;
+    background: #f8f9fc;
+    scroll-behavior: smooth;
+}
+
+.ri-bot-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 85%;
+}
+
+.ri-message-avatar {
+    display: grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    min-width: 31px;
+    border-radius: 10px;
+    background: #e9e5ff;
+    color: #6a56b9;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ri-message-content {
+    padding: 13px 16px;
+    border: 1px solid #e8eaf1;
+    border-radius: 4px 15px 15px 15px;
+    background: white;
+    box-shadow: 0 2px 7px rgba(20, 35, 60, .025);
+}
+
+.ri-message-content strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #34445c;
+    font-size: 12px;
+}
+
+.ri-message-content p {
+    margin: 0;
+    color: #536177;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ri-user-message {
+    align-self: flex-end;
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 15px 4px 15px 15px;
+    background: #6555b6;
+    color: white;
+}
+
+.ri-user-message p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* SUGGESTED QUESTIONS */
+
+.ri-suggestions {
+    padding: 21px 25px 18px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ri-suggestions h4 {
+    margin: 0 0 12px;
+    color: #536177;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.ri-question-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.ri-question-buttons button {
+    padding: 9px 13px;
+    border: 1px solid #e1e5ef;
+    border-radius: 30px;
+    background: #fff;
+    color: #59667b;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.ri-question-buttons button:hover {
+    border-color: #8a7bd1;
+    background: #f4f1ff;
+    color: #6554b3;
+}
+
+/* CHAT INPUT */
+
+.ri-chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 25px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ri-chat-input-area input {
+    flex: 1;
+    min-width: 0;
+    height: 47px;
+    padding: 0 16px;
+    border: 1px solid #e0e5ee;
+    border-radius: 12px;
+    outline: none;
+    background: #fafbfe;
+    color: #34445c;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.ri-chat-input-area input:focus {
+    border-color: #8978d1;
+    box-shadow: 0 0 0 3px rgba(120, 99, 198, .10);
+    background: white;
+}
+
+.ri-chat-input-area input::placeholder {
+    color: #a3adbc;
+}
+
+.ri-send-button {
+    height: 47px;
+    padding: 0 21px;
+    border: 0;
+    border-radius: 12px;
+    background: #6555b6;
+    color: white;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.ri-send-button:hover {
+    background: #51419e;
+    transform: translateY(-1px);
+}
+
+.ri-send-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ri-advisor-footer {
+    padding: 0 25px 17px;
+    color: #9aa5b5;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .ri-summary-grid,
+    .ri-help-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ri-recommendation-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .recommendations-page {
+        gap: 21px;
+    }
+
+    .ri-hero {
+        padding: 27px 22px;
+        min-height: 165px;
+    }
+
+    .ri-hero-symbol {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        border-radius: 17px;
+        font-size: 27px;
+    }
+
+    .ri-summary-grid,
+    .ri-help-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ri-metric-card {
+        padding: 18px;
+    }
+
+    .ri-recommendations-panel {
+        padding: 19px;
+    }
+
+    .ri-section-heading {
+        align-items: flex-start;
+    }
+
+    .ri-chat-messages {
+        height: 320px;
+        padding: 17px;
+    }
+
+    .ri-suggestions {
+        padding: 18px;
+    }
+
+    .ri-chat-input-area {
+        padding: 14px;
+        gap: 8px;
+    }
+
+    .ri-send-button {
+        padding: 0 14px;
+    }
+
+    .ri-advisor-header {
+        padding: 17px;
+    }
+
+    .ri-advisor-status {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+}
+</style>
+
+
+<div class="recommendations-page">
+
+    <!-- HERO -->
+    <section class="ri-hero">
+
+        <div class="ri-hero-content">
+            <span class="ri-eyebrow">ENTERPRISE AI • DECISION SUPPORT</span>
+
+            <h2>Turn Your Data Into Better Decisions</h2>
+
+            <p>
+                Discover meaningful business insights, identify
+                opportunities and get practical suggestions to
+                improve your business performance.
+            </p>
         </div>
-    </div>
 
-    <div class="summary-card">
-        <div class="summary-icon customer-icon">♙</div>
-        <div>
-            <p>Total Customers</p>
-            <h3>{{ total_customers }}</h3>
-            <span>Unique customers identified</span>
-        </div>
-    </div>
+        <div class="ri-hero-symbol">✦</div>
 
-    <div class="summary-card">
-        <div class="summary-icon records-icon">▤</div>
-        <div>
-            <p>Dataset Records</p>
-            <h3>{{ rows }}</h3>
-            <span>Records analysed</span>
-        </div>
-    </div>
+    </section>
 
-</section>
 
-<!-- BUSINESS RECOMMENDATIONS -->
-<section class="recommendations-content">
+    <!-- BUSINESS SUMMARY -->
+    <section>
 
-    <div class="recommendation-heading">
-        <div>
-            <span class="section-eyebrow">ACTION PLAN</span>
-            <h2>Business Recommendations</h2>
-            <p>Simple suggestions based on your business data.</p>
+        <div class="ri-section-heading">
+            <div>
+                <span class="ri-section-label">BUSINESS OVERVIEW</span>
+                <h2>Your Business at a Glance</h2>
+                <p>A quick summary of your uploaded dataset.</p>
+            </div>
         </div>
 
-        <div class="recommendation-count">
-            {{ business_recommendations|length }} Insights
-        </div>
-    </div>
+        <div class="ri-summary-grid">
 
-    {% if recommendation_error %}
+            <div class="ri-metric-card">
+                <div class="ri-metric-icon ri-sales-bg">₹</div>
 
-        <div class="recommendation-empty">
-            <h3>Recommendations Unavailable</h3>
-            <p>{{ recommendation_error }}</p>
-        </div>
-
-    {% elif business_recommendations %}
-
-        <div class="recommendation-list">
-
-            {% for recommendation in business_recommendations %}
-
-            <div class="recommendation-item">
-                <div class="recommendation-details">
-                    <p>✓ {{ recommendation }}</p>
+                <div>
+                    <p>Total Sales</p>
+                    <h3>{{ total_sales }}</h3>
+                    <span>Sales value analysed</span>
                 </div>
             </div>
 
-            {% endfor %}
+            <div class="ri-metric-card">
+                <div class="ri-metric-icon ri-customer-bg">♙</div>
 
-        </div>
-
-    {% else %}
-
-        <div class="recommendation-empty">
-            <h3>No Recommendations Available</h3>
-            <p>Upload a suitable dataset to generate recommendations.</p>
-        </div>
-
-    {% endif %}
-
-</section>
-
-<!-- HOW IT HELPS -->
-<section class="recommendation-help">
-
-    <div class="help-heading">
-        <span class="section-eyebrow">WHY IT MATTERS</span>
-        <h2>How These Insights Help Your Business</h2>
-    </div>
-
-    <div class="help-grid">
-
-        <div class="help-card">
-            <div class="help-icon">↗</div>
-            <h3>Improve Sales</h3>
-            <p>
-                Understand sales performance and identify
-                opportunities to increase revenue.
-            </p>
-        </div>
-
-        <div class="help-card">
-            <div class="help-icon">♙</div>
-            <h3>Understand Customers</h3>
-            <p>
-                Learn about customer purchasing behaviour
-                and identify valuable customer groups.
-            </p>
-        </div>
-
-        <div class="help-card">
-            <div class="help-icon">◎</div>
-            <h3>Plan Better</h3>
-            <p>
-                Use business insights and forecasts to
-                support future planning.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- AI BUSINESS ADVISOR -->
-<section class="advisor-section">
-
-    <div class="advisor-title">
-        <div>
-            <span class="section-eyebrow">ASK YOUR QUESTIONS</span>
-            <h2>AI Business Advisor</h2>
-            <p>
-                Have a question about your business data?
-                Ask the AI assistant for a simple explanation.
-            </p>
-        </div>
-
-        <div class="advisor-title-icon">✦</div>
-    </div>
-
-    <div class="advisor-card">
-
-        <!-- CHAT HEADER -->
-        <div class="advisor-header">
-
-            <div class="advisor-avatar">AI</div>
-
-            <div class="advisor-info">
-                <h3>Enterprise AI Assistant</h3>
-                <p>Business data analysis assistant</p>
+                <div>
+                    <p>Total Customers</p>
+                    <h3>{{ total_customers }}</h3>
+                    <span>Unique customers identified</span>
+                </div>
             </div>
 
-            <span class="advisor-status">
-                <span class="status-dot"></span>
-                Ready
-            </span>
+            <div class="ri-metric-card">
+                <div class="ri-metric-icon ri-record-bg">▤</div>
 
-        </div>
-
-        <!-- CHAT MESSAGES -->
-        <div class="chat-messages" id="chatMessages">
-
-            <div class="bot-message">
-                <div class="message-avatar">AI</div>
-
-                <div class="message-content">
-                    <strong>Welcome!</strong>
-                    <p>
-                        I'm your AI Business Advisor. Ask me about
-                        sales, customers, forecasting, segmentation
-                        and business performance.
-                    </p>
+                <div>
+                    <p>Dataset Records</p>
+                    <h3>{{ rows }}</h3>
+                    <span>Records analysed</span>
                 </div>
             </div>
 
         </div>
 
-        <!-- SUGGESTED QUESTIONS -->
-        <div class="suggested-questions">
+    </section>
 
-            <h4>Try asking</h4>
 
-            <div class="question-buttons">
+    <!-- BUSINESS RECOMMENDATIONS -->
+    <section class="ri-recommendations-panel">
 
-                <button type="button"
-                    onclick="askQuestion('Which region has the highest sales?')">
-                    Which region has the highest sales?
-                </button>
+        <div class="ri-section-heading">
 
-                <button type="button"
-                    onclick="askQuestion('Who are my most valuable customers?')">
-                    Who are my most valuable customers?
-                </button>
+            <div>
+                <span class="ri-section-label">SMART ACTION PLAN</span>
+                <h2>Business Recommendations</h2>
+                <p>Data-driven suggestions to support better business decisions.</p>
+            </div>
 
-                <button type="button"
-                    onclick="askQuestion('How can I improve my sales?')">
-                    How can I improve my sales?
-                </button>
-
-                <button type="button"
-                    onclick="askQuestion('Explain my customer segmentation.')">
-                    Explain customer segmentation.
-                </button>
-
-                <button type="button"
-                    onclick="askQuestion('Explain my sales forecast.')">
-                    Explain my sales forecast.
-                </button>
-
+            <div class="ri-insight-count">
+                {{ business_recommendations|length }} Insights
             </div>
 
         </div>
 
-        <!-- CHAT INPUT -->
-        <div class="chat-input-area">
+        {% if recommendation_error %}
 
-            <input
-                type="text"
-                id="userQuestion"
-                placeholder="Ask something about your business..."
-                maxlength="500"
-                autocomplete="off"
-            >
+            <div class="ri-empty">
+                <h3>Recommendations Unavailable</h3>
+                <p>{{ recommendation_error }}</p>
+            </div>
 
-            <button
-                type="button"
-                id="sendQuestionBtn"
-                onclick="sendQuestion()">
-                Send ↗
-            </button>
+        {% elif business_recommendations %}
+
+            <div class="ri-recommendation-list">
+
+                {% for recommendation in business_recommendations %}
+
+                    <article class="ri-recommendation-item">
+
+                        <div class="ri-check">✓</div>
+
+                        <div>
+                            <p>{{ recommendation }}</p>
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="ri-empty">
+                <h3>No Recommendations Available</h3>
+                <p>
+                    Upload a suitable dataset to generate
+                    business recommendations.
+                </p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- HOW IT HELPS -->
+    <section>
+
+        <div class="ri-section-heading">
+            <div>
+                <span class="ri-section-label">BUSINESS VALUE</span>
+                <h2>How These Insights Help</h2>
+                <p>Turn analysis into practical business improvements.</p>
+            </div>
+        </div>
+
+        <div class="ri-help-grid">
+
+            <article class="ri-help-card">
+                <div class="ri-help-icon">↗</div>
+                <h3>Improve Sales</h3>
+                <p>
+                    Understand sales performance and identify
+                    opportunities to increase revenue.
+                </p>
+            </article>
+
+            <article class="ri-help-card">
+                <div class="ri-help-icon">♙</div>
+                <h3>Understand Customers</h3>
+                <p>
+                    Learn about customer purchasing behaviour
+                    and identify valuable customer groups.
+                </p>
+            </article>
+
+            <article class="ri-help-card">
+                <div class="ri-help-icon">◎</div>
+                <h3>Plan Better</h3>
+                <p>
+                    Use business insights and forecasts to
+                    support future planning.
+                </p>
+            </article>
 
         </div>
 
-        <div class="advisor-footer">
-            AI responses are based on the available uploaded dataset.
+    </section>
+
+
+    <!-- AI BUSINESS ADVISOR -->
+    <section class="ri-advisor-section">
+
+        <div class="ri-section-heading">
+            <div>
+                <span class="ri-section-label">YOUR AI-POWERED ASSISTANT</span>
+                <h2>AI Business Advisor</h2>
+                <p>
+                    Ask questions about your uploaded data and get
+                    easy-to-understand business explanations.
+                </p>
+            </div>
         </div>
 
-    </div>
 
-</section>
+        <div class="ri-advisor-card">
+
+            <!-- CHAT HEADER -->
+            <div class="ri-advisor-header">
+
+                <div class="ri-advisor-avatar">AI</div>
+
+                <div class="ri-advisor-info">
+                    <h3>Enterprise AI Assistant</h3>
+                    <p>Your business data analysis assistant</p>
+                </div>
+
+                <div class="ri-advisor-status">
+                    <span class="ri-status-dot"></span>
+                    Ready
+                </div>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="ri-chat-messages" id="chatMessages">
+
+                <div class="ri-bot-message">
+
+                    <div class="ri-message-avatar">AI</div>
+
+                    <div class="ri-message-content">
+                        <strong>Welcome to your AI Advisor!</strong>
+
+                        <p>
+                            Hello! I can help you understand your business data.
+                            Ask me about sales performance, customer behaviour,
+                            forecasting, segmentation and more.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUGGESTED QUESTIONS -->
+            <div class="ri-suggestions">
+
+                <h4>Suggested questions</h4>
+
+                <div class="ri-question-buttons">
+
+                    <button type="button"
+                        onclick="askQuestion('Which region has the highest sales?')">
+                        Which region has the highest sales?
+                    </button>
+
+                    <button type="button"
+                        onclick="askQuestion('Who are my most valuable customers?')">
+                        Who are my most valuable customers?
+                    </button>
+
+                    <button type="button"
+                        onclick="askQuestion('How can I improve my sales?')">
+                        How can I improve my sales?
+                    </button>
+
+                    <button type="button"
+                        onclick="askQuestion('Explain my customer segmentation.')">
+                        Explain customer segmentation.
+                    </button>
+
+                    <button type="button"
+                        onclick="askQuestion('Explain my sales forecast.')">
+                        Explain my sales forecast.
+                    </button>
+
+                    <button type="button"
+                        onclick="askQuestion('How can I improve customer retention?')">
+                        Improve customer retention
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <div class="ri-chat-input-area">
+
+                <input
+                    type="text"
+                    id="userQuestion"
+                    placeholder="Ask anything about your business data..."
+                    maxlength="500"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    class="ri-send-button"
+                    id="sendQuestionBtn"
+                    onclick="sendQuestion()">
+                    Send ↗
+                </button>
+
+            </div>
+
+            <div class="ri-advisor-footer">
+                AI responses are generated using the available uploaded dataset.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
 
 <!-- CHAT JAVASCRIPT -->
 <script>
@@ -271,18 +978,25 @@ function addChatMessage(message, type) {
 
     const wrapper = document.createElement("div");
 
-    wrapper.className = type === "user"
-        ? "user-message"
-        : "bot-message";
+    if (type === "user") {
 
-    if (type === "bot") {
+        wrapper.className = "ri-user-message";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+
+        wrapper.appendChild(paragraph);
+
+    } else {
+
+        wrapper.className = "ri-bot-message";
 
         const avatar = document.createElement("div");
-        avatar.className = "message-avatar";
+        avatar.className = "ri-message-avatar";
         avatar.textContent = "AI";
 
         const content = document.createElement("div");
-        content.className = "message-content";
+        content.className = "ri-message-content";
 
         const paragraph = document.createElement("p");
         paragraph.textContent = message;
@@ -292,13 +1006,6 @@ function addChatMessage(message, type) {
         wrapper.appendChild(avatar);
         wrapper.appendChild(content);
 
-    } else {
-
-        const paragraph = document.createElement("p");
-        paragraph.textContent = message;
-
-        wrapper.appendChild(paragraph);
-
     }
 
     chat.appendChild(wrapper);
@@ -306,6 +1013,7 @@ function addChatMessage(message, type) {
 
     return wrapper;
 }
+
 
 function askQuestion(question) {
 
@@ -315,6 +1023,7 @@ function askQuestion(question) {
 
     sendQuestion();
 }
+
 
 async function sendQuestion() {
 
@@ -357,13 +1066,16 @@ async function sendQuestion() {
 
         const result = await response.json();
 
-        loading.querySelector(".message-content p").textContent =
-            result.answer || "No response received.";
+        const answer = response.ok
+            ? (result.answer || "No response received.")
+            : (result.answer || "The AI service could not process your request.");
+
+        loading.querySelector(".ri-message-content p").textContent = answer;
 
     } catch (error) {
 
-        loading.querySelector(".message-content p").textContent =
-            "Unable to connect. Please try again.";
+        loading.querySelector(".ri-message-content p").textContent =
+            "Unable to connect to the AI service. Please try again.";
 
     } finally {
 
@@ -373,18 +1085,19 @@ async function sendQuestion() {
         input.focus();
 
         const chat = document.getElementById("chatMessages");
-
         chat.scrollTop = chat.scrollHeight;
 
     }
 
 }
 
+
 document.getElementById("userQuestion").addEventListener(
     "keydown",
     function(event) {
 
         if (event.key === "Enter") {
+            event.preventDefault();
             sendQuestion();
         }
 
