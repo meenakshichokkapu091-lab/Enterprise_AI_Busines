@@ -1,714 +1,375 @@
 
 {% extends "base.html" %}
 
-{% block title %}Upload Dataset | Enterprise AI{% endblock %}
+{% block title %}Upload Dataset{% endblock %}
 {% block body_class %}theme-overview{% endblock %}
-
-{% block page_heading %}Data Management{% endblock %}
-{% block page_subtitle %}Upload and manage your business datasets{% endblock %}
+{% block page_heading %}Upload Dataset{% endblock %}
+{% block page_subtitle %}Start exploring your business data.{% endblock %}
 
 {% block content %}
 
 <style>
-.upload-dashboard {
-    max-width: 1250px;
-    margin: auto;
-    padding: 20px 12px 35px;
-    color: #f8fafc;
+.upload-premium {
+    background: #10111b;
+    color: #fff;
+    border-radius: 22px;
+    padding: 38px;
+    min-height: 570px;
+    position: relative;
+    overflow: hidden;
 }
 
-.upload-welcome {
+.upload-premium::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #7653d8;
+    filter: blur(120px);
+    opacity: .22;
+    top: -150px;
+    right: -80px;
+}
+
+.up-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
-    gap: 15px;
+    position: relative;
 }
 
-.welcome-text h2 {
-    font-size: 26px;
-    color: #fff;
-    margin-bottom: 8px;
+.up-brand {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #c7b8ff;
 }
 
-.welcome-text p {
-    color: #a1a1aa;
+.up-label {
+    font-size: 10px;
+    color: #a8a4b9;
+    border: 1px solid #ffffff20;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+.up-hero {
+    margin: 65px 0 40px;
+    max-width: 700px;
+}
+
+.up-hero h1 {
+    font-size: clamp(32px, 5vw, 51px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin: 0;
+    font-weight: 750;
+}
+
+.up-hero h1 span {
+    color: #a98cff;
+}
+
+.up-hero p {
+    color: #9b9aae;
     font-size: 14px;
+    line-height: 1.8;
+    margin-top: 17px;
+    max-width: 510px;
 }
 
-.ai-status {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: #211b30;
-    border: 1px solid #49365e;
-    color: #c4b5fd;
-    padding: 11px 16px;
-    border-radius: 10px;
-    font-size: 12px;
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-    background: #a78bfa;
-    border-radius: 50%;
-    box-shadow: 0 0 10px #a78bfa;
-}
-
-.upload-layout {
+.up-main {
     display: grid;
-    grid-template-columns: 1.6fr 0.85fr;
-    gap: 22px;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 20px;
+    position: relative;
 }
 
-.upload-panel,
-.side-card {
-    background: #17151f;
-    border: 1px solid #30283e;
-    border-radius: 18px;
-    padding: 28px;
-}
-
-.panel-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 28px;
-}
-
-.panel-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #302445;
-    color: #c4b5fd;
-    border-radius: 13px;
-    font-size: 26px;
-}
-
-.panel-heading h3 {
-    color: #fff;
-    font-size: 19px;
-    margin-bottom: 5px;
-}
-
-.panel-heading p {
-    color: #92909f;
-    font-size: 12px;
-}
-
-.drop-zone {
-    border: 2px dashed #7655a7;
-    background: #1e1929;
-    border-radius: 15px;
-    padding: 45px 20px;
+.up-drop {
+    background: #191a29;
+    border: 1px dashed #7462b2;
+    border-radius: 17px;
+    padding: 35px 20px;
     text-align: center;
-    transition: 0.3s;
+    transition: .2s;
 }
 
-.drop-zone:hover,
-.drop-zone.drag-active {
-    background: #2a2139;
-    border-color: #c4b5fd;
+.up-drop.dragover {
+    border-color: #b49aff;
+    background: #25213b;
 }
 
-.drop-icon {
-    width: 70px;
-    height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 18px;
-    border-radius: 18px;
-    background: #302445;
-    color: #c4b5fd;
-    font-size: 34px;
+.up-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 16px;
+    background: #292143;
+    color: #b69aff;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin: 0 auto 15px;
 }
 
-.drop-zone h3 {
-    color: #fff;
-    font-size: 19px;
-    margin-bottom: 10px;
+.up-drop h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
 }
 
-.drop-zone p {
-    color: #a1a1aa;
-    font-size: 13px;
-    line-height: 1.7;
+.up-drop p {
+    color: #9290a5;
+    font-size: 12px;
+    margin: 0 0 18px;
 }
 
-#datasetFile {
-    display: none;
-}
+#upFile { display: none; }
 
-.browse-button {
+.up-browse {
     display: inline-block;
-    margin-top: 22px;
-    background: #a78bfa;
-    color: #171322;
-    padding: 12px 25px;
-    border-radius: 9px;
-    font-size: 13px;
+    background: #9272ec;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.browse-button:hover {
-    background: #ddd6fe;
-    transform: translateY(-2px);
+.up-browse:hover {
+    background: #a58bff;
 }
 
-.file-details {
+.up-preview {
     display: none;
-    align-items: center;
-    gap: 12px;
-    margin-top: 18px;
-    padding: 15px;
-    border: 1px solid #49365e;
-    border-radius: 11px;
-    background: #211c2b;
-}
-
-.file-details.visible {
-    display: flex;
-}
-
-.file-icon {
-    padding: 12px;
-    border-radius: 9px;
-    background: #352746;
-    font-size: 20px;
-}
-
-.file-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.file-info strong {
-    display: block;
-    color: #fff;
-    font-size: 13px;
+    color: #c8baff;
+    font-size: 12px;
+    margin-top: 15px;
     overflow-wrap: anywhere;
 }
 
-.file-info small {
-    color: #a1a1aa;
-    font-size: 11px;
-}
-
-.remove-file {
-    border: none;
-    background: transparent;
-    color: #fb7185;
-    font-size: 23px;
-    cursor: pointer;
-}
-
-.upload-button {
+.up-submit {
     width: 100%;
-    padding: 16px;
-    margin-top: 22px;
-    background: linear-gradient(110deg,#c4b5fd,#a78bfa);
-    border: none;
-    border-radius: 10px;
-    color: #171322;
-    font-size: 14px;
-    font-weight: 750;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.upload-button:hover {
-    background: #ddd6fe;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(167,139,250,.2);
-}
-
-.upload-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.upload-status {
-    color: #c4b5fd;
-    font-size: 12px;
-    text-align: center;
-    margin-top: 13px;
-}
-
-.upload-message {
     padding: 13px;
-    background: #351d28;
-    border: 1px solid #743447;
+    border: 0;
     border-radius: 9px;
-    color: #fda4af;
-    margin-bottom: 18px;
-    font-size: 13px;
+    background: #9272ec;
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 15px;
+    cursor: pointer;
 }
 
-.side-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+.up-submit:hover:not(:disabled) {
+    background: #a58bff;
 }
 
-.side-card h3 {
-    color: #fff;
-    font-size: 16px;
-    margin-bottom: 23px;
+.up-submit:disabled {
+    opacity: .4;
+    cursor: not-allowed;
 }
 
-.feature-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 13px;
-    margin-bottom: 23px;
+.up-details {
+    background: #191a29;
+    border-radius: 17px;
+    padding: 25px;
 }
 
-.feature-item:last-child {
-    margin-bottom: 0;
-}
-
-.feature-icon {
-    min-width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    background: #302445;
-    font-size: 19px;
-}
-
-.feature-item h4 {
-    color: #eee9f7;
-    font-size: 13px;
-    margin-bottom: 6px;
-}
-
-.feature-item p {
-    color: #92909f;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.format-card {
-    background: linear-gradient(135deg,#292039,#1c1928);
-    border: 1px solid #49365e;
-    border-radius: 15px;
-    padding: 23px;
-}
-
-.format-card h3 {
-    color: #fff;
+.up-details h3 {
     font-size: 15px;
-    margin-bottom: 15px;
+    margin: 0 0 20px;
 }
 
-.format-list {
+.up-detail {
+    padding: 13px 0;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.up-detail:last-child { border: 0; }
+
+.up-detail strong {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.up-detail small {
+    color: #9290a5;
+    font-size: 11px;
+}
+
+.up-footer {
     display: flex;
+    justify-content: space-between;
     gap: 10px;
     flex-wrap: wrap;
-}
-
-.format-tag {
-    padding: 9px 14px;
-    background: #352746;
-    border: 1px solid #57436e;
-    border-radius: 8px;
-    color: #d8c7ff;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.format-card p {
-    margin-top: 16px;
-    color: #a1a1aa;
-    font-size: 11px;
-}
-
-.bottom-note {
-    text-align: center;
-    color: #85818e;
-    font-size: 12px;
+    border-top: 1px solid #ffffff12;
     margin-top: 25px;
+    padding-top: 16px;
+    color: #858398;
+    font-size: 10px;
 }
 
-@media(max-width:850px) {
-    .upload-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width:600px) {
-    .upload-welcome {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .welcome-text h2 {
-        font-size: 22px;
-    }
-
-    .upload-panel {
-        padding: 19px 14px;
-    }
-
-    .drop-zone {
-        padding: 35px 12px;
-    }
-
-    .upload-button {
-        font-size: 13px;
-    }
+@media(max-width:750px) {
+    .upload-premium { padding: 22px 15px; }
+    .up-hero { margin: 45px 0 30px; }
+    .up-main { grid-template-columns: 1fr; }
+    .up-hero h1 { font-size: 35px; }
 }
 </style>
 
+<div class="upload-premium">
 
-<div class="upload-dashboard">
-
-    <div class="upload-welcome">
-
-        <div class="welcome-text">
-            <h2>Welcome to Data Management</h2>
-            <p>Upload your business dataset and unlock intelligent insights with AI.</p>
-        </div>
-
-        <div class="ai-status">
-            <span class="status-dot"></span>
-            AI Analytics Platform
-        </div>
-
+    <div class="up-top">
+        <div class="up-brand">✦ &nbsp; ENTERPRISE AI</div>
+        <div class="up-label">BUSINESS INTELLIGENCE PLATFORM</div>
     </div>
 
+    <div class="up-hero">
+        <h1>
+            Turn Your Data Into<br>
+            <span>Smarter Decisions.</span>
+        </h1>
 
-    <div class="upload-layout">
+        <p>
+            Upload your business dataset and discover meaningful
+            insights through intelligent analytics and forecasting.
+        </p>
+    </div>
 
-        <div class="upload-panel">
+    <div class="up-main">
 
-            <div class="panel-heading">
+        <div>
+            <form action="{{ url_for('upload_file') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  id="upForm">
 
-                <div class="panel-icon">↥</div>
+                <div class="up-drop" id="upDrop">
 
-                <div>
-                    <h3>Upload Your Dataset</h3>
-                    <p>Import your business data to get started</p>
-                </div>
+                    <div class="up-icon">↑</div>
 
-            </div>
+                    <h3>Upload your dataset</h3>
+                    <p>Drag and drop your file or browse your device</p>
 
-
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="upload-message">
-                            ⚠ {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
-
-
-            <form
-                id="uploadForm"
-                action="{{ url_for('upload_file') }}"
-                method="POST"
-                enctype="multipart/form-data"
-            >
-
-                <div class="drop-zone" id="dropArea">
-
-                    <div class="drop-icon">☁</div>
-
-                    <h3>Drag & Drop Your Dataset</h3>
-
-                    <p>
-                        Drag your business file here or browse
-                        your device to select a dataset.
-                    </p>
-
-                    <p>CSV and Excel files are supported.</p>
-
-                    <input
-                        type="file"
-                        id="datasetFile"
-                        name="file"
-                        accept=".csv,.xlsx"
-                        required
-                    >
-
-                    <label for="datasetFile" class="browse-button">
-                        Browse Files →
+                    <label for="upFile" class="up-browse">
+                        Choose File
                     </label>
 
+                    <input type="file"
+                           id="upFile"
+                           name="file"
+                           accept=".csv,.xlsx"
+                           required>
+
+                    <div class="up-preview" id="upPreview"></div>
                 </div>
 
-
-                <div class="file-details" id="fileDetails">
-
-                    <div class="file-icon">📄</div>
-
-                    <div class="file-info">
-                        <strong id="fileName"></strong>
-                        <small id="fileSize"></small>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="remove-file"
-                        id="removeFile"
-                        aria-label="Remove selected file"
-                    >×</button>
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="upload-button"
-                    id="uploadButton"
-                >
-                    Upload Dataset & Analyse →
+                <button class="up-submit"
+                        id="upSubmit"
+                        type="submit"
+                        disabled>
+                    Upload & Analyse →
                 </button>
 
-                <p class="upload-status" id="uploadStatus"></p>
-
             </form>
-
         </div>
 
+        <div class="up-details">
+            <h3>Analysis Features</h3>
 
-        <div class="side-panel">
-
-            <div class="side-card">
-
-                <h3>What happens next?</h3>
-
-                <div class="feature-item">
-                    <div class="feature-icon">📁</div>
-                    <div>
-                        <h4>Data Processing</h4>
-                        <p>Clean and prepare your uploaded business dataset.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">📊</div>
-                    <div>
-                        <h4>Business Analytics</h4>
-                        <p>Analyse sales, profit, customers and business performance.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">🤖</div>
-                    <div>
-                        <h4>AI Predictions</h4>
-                        <p>Generate sales forecasts and discover customer patterns.</p>
-                    </div>
-                </div>
-
-                <div class="feature-item">
-                    <div class="feature-icon">💡</div>
-                    <div>
-                        <h4>Smart Recommendations</h4>
-                        <p>Get useful insights for better business decisions.</p>
-                    </div>
-                </div>
-
+            <div class="up-detail">
+                <strong>01 &nbsp; Business Analytics</strong>
+                <small>Sales, profit and performance insights.</small>
             </div>
 
-
-            <div class="format-card">
-
-                <h3>Supported File Formats</h3>
-
-                <div class="format-list">
-                    <span class="format-tag">CSV File</span>
-                    <span class="format-tag">Excel XLSX</span>
-                </div>
-
-                <p>Maximum upload size: 50 MB</p>
-
+            <div class="up-detail">
+                <strong>02 &nbsp; Sales Forecasting</strong>
+                <small>Discover future business trends.</small>
             </div>
 
+            <div class="up-detail">
+                <strong>03 &nbsp; Customer Segmentation</strong>
+                <small>Understand customer groups.</small>
+            </div>
+
+            <div class="up-detail">
+                <strong>04 &nbsp; AI Recommendations</strong>
+                <small>Get intelligent business suggestions.</small>
+            </div>
         </div>
 
     </div>
 
-
-    <div class="bottom-note">
-        Enterprise AI Decision Intelligence Platform
-        | AI-Powered Business Analytics
+    <div class="up-footer">
+        <span>CSV / XLSX FILES</span>
+        <span>MAXIMUM FILE SIZE: 50 MB</span>
+        <span>AI-POWERED BUSINESS INTELLIGENCE</span>
     </div>
 
 </div>
 
-
 <script>
+const upFile = document.getElementById("upFile");
+const upDrop = document.getElementById("upDrop");
+const upPreview = document.getElementById("upPreview");
+const upSubmit = document.getElementById("upSubmit");
 
-const datasetFile = document.getElementById("datasetFile");
-const dropArea = document.getElementById("dropArea");
-const fileDetails = document.getElementById("fileDetails");
-const fileName = document.getElementById("fileName");
-const fileSize = document.getElementById("fileSize");
-const removeFile = document.getElementById("removeFile");
-const uploadForm = document.getElementById("uploadForm");
-const uploadButton = document.getElementById("uploadButton");
-const uploadStatus = document.getElementById("uploadStatus");
+function showUploadFile(file) {
+    if (!file) return;
 
+    const ext = file.name.split(".").pop().toLowerCase();
 
-function validateFile(file) {
-
-    if (!file) return false;
-
-    const extension = file.name.split(".").pop().toLowerCase();
-
-    if (!["csv", "xlsx"].includes(extension)) {
-        uploadStatus.textContent =
-            "Please select a CSV or Excel (.xlsx) file.";
-        return false;
+    if (!["csv", "xlsx"].includes(ext)) {
+        alert("Only CSV and XLSX files are supported.");
+        clearUploadFile();
+        return;
     }
 
     if (file.size > 50 * 1024 * 1024) {
-        uploadStatus.textContent =
-            "File size must not exceed 50 MB.";
-        return false;
+        alert("Maximum file size is 50 MB.");
+        clearUploadFile();
+        return;
     }
 
-    return true;
+    upPreview.textContent = "✓ " + file.name;
+    upPreview.style.display = "block";
+    upSubmit.disabled = false;
 }
 
-
-function displayFile(file) {
-
-    uploadStatus.textContent = "";
-
-    if (!validateFile(file)) {
-        datasetFile.value = "";
-        fileDetails.classList.remove("visible");
-        return;
-    }
-
-    fileName.textContent = file.name;
-
-    fileSize.textContent =
-        "Size: " +
-        (file.size / (1024 * 1024)).toFixed(2) +
-        " MB";
-
-    fileDetails.classList.add("visible");
-
-    uploadButton.disabled = false;
-
-    uploadButton.textContent =
-        "Upload Dataset & Analyse →";
+function clearUploadFile() {
+    upFile.value = "";
+    upPreview.style.display = "none";
+    upSubmit.disabled = true;
 }
 
+upFile.addEventListener("change", function() {
+    showUploadFile(this.files[0]);
+});
 
-datasetFile.addEventListener("change", function() {
+upDrop.addEventListener("dragover", function(e) {
+    e.preventDefault();
+    upDrop.classList.add("dragover");
+});
 
-    if (this.files.length > 0) {
-        displayFile(this.files[0]);
+upDrop.addEventListener("dragleave", function() {
+    upDrop.classList.remove("dragover");
+});
+
+upDrop.addEventListener("drop", function(e) {
+    e.preventDefault();
+    upDrop.classList.remove("dragover");
+
+    if (e.dataTransfer.files.length) {
+        upFile.files = e.dataTransfer.files;
+        showUploadFile(upFile.files[0]);
     }
-
 });
 
-
-["dragenter", "dragover"].forEach(function(eventName) {
-
-    dropArea.addEventListener(eventName, function(event) {
-
-        event.preventDefault();
-        dropArea.classList.add("drag-active");
-
-    });
-
+document.getElementById("upForm").addEventListener("submit", function() {
+    upSubmit.disabled = true;
+    upSubmit.textContent = "Uploading...";
 });
-
-
-["dragleave", "drop"].forEach(function(eventName) {
-
-    dropArea.addEventListener(eventName, function(event) {
-
-        event.preventDefault();
-        dropArea.classList.remove("drag-active");
-
-    });
-
-});
-
-
-dropArea.addEventListener("drop", function(event) {
-
-    const files = event.dataTransfer.files;
-
-    if (files.length > 0) {
-
-        const transfer = new DataTransfer();
-
-        transfer.items.add(files[0]);
-
-        datasetFile.files = transfer.files;
-
-        displayFile(files[0]);
-
-    }
-
-});
-
-
-removeFile.addEventListener("click", function() {
-
-    datasetFile.value = "";
-
-    fileDetails.classList.remove("visible");
-
-    fileName.textContent = "";
-    fileSize.textContent = "";
-    uploadStatus.textContent = "";
-
-    uploadButton.disabled = false;
-
-    uploadButton.textContent =
-        "Upload Dataset & Analyse →";
-
-});
-
-
-uploadForm.addEventListener("submit", function(event) {
-
-    if (!datasetFile.files.length) {
-
-        event.preventDefault();
-
-        uploadStatus.textContent =
-            "Please select your business dataset first.";
-
-        return;
-    }
-
-    if (!validateFile(datasetFile.files[0])) {
-        event.preventDefault();
-        return;
-    }
-
-    uploadButton.disabled = true;
-
-    uploadButton.textContent =
-        "Uploading Dataset...";
-
-    uploadStatus.textContent =
-        "Please wait. Your business data is being processed.";
-
-});
-
 </script>
 
 {% endblock %}
